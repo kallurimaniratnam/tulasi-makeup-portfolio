@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Review Screenshots</title>
+  <link rel="stylesheet" href="review-screenshots.css">
+</head>
+<body>
+
+  <header>
+    <h1>Customer Review Screenshots</h1>
+    <a href="dashboard.html">Back to Dashboard</a>
+  </header>
+
+  <main>
+    <section class="upload-card">
+      <h2>Upload Customer Screenshot</h2>
+
+      <form id="screenshotForm">
+        <label for="screenshotTitle">Screenshot Title</label>
+        <input type="text" id="screenshotTitle"
+          placeholder="Example: Happy Bridal Customer">
+
+        <label for="screenshotFile">Choose Screenshot</label>
+        <input type="file" id="screenshotFile"
+          accept="image/*" required>
+
+        <button type="submit">Upload Screenshot</button>
+        <p id="screenshotMessage"></p>
+      </form>
+    </section>
+
+    <section class="gallery-section">
+      <h2>Uploaded Screenshots</h2>
+      <div id="screenshotGallery">
+        Loading screenshots...
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+  <script src="review-screenshots.js"></script>
+
+</body>
+</html>

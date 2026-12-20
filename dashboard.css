@@ -1,0 +1,131 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff7f8;
+  color: #382630;
+}
+
+.topbar {
+  background: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f0dce3;
+}
+
+.topbar h2 {
+  color: #d66f91;
+  font-size: 23px;
+}
+
+.topbar button {
+  background: #d66f91;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 45px 25px;
+}
+
+.welcome {
+  margin-bottom: 35px;
+}
+
+.welcome h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+  color: #4b2d3b;
+}
+
+.welcome p {
+  color: #88747d;
+  font-size: 15px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #f1dfe5;
+  box-shadow: 0 5px 18px rgba(90, 40, 60, 0.05);
+}
+
+.dashboard-card h3 {
+  color: #c85f83;
+  font-size: 19px;
+  margin-bottom: 13px;
+}
+
+.dashboard-card p {
+  color: #88747d;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.dashboard-card button {
+  background: #d66f91;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dashboard-card button:hover,
+.topbar button:hover {
+  background: #bd577a;
+}
+
+@media (max-width: 650px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome h1 {
+    font-size: 25px;
+  }
+
+  .topbar h2 {
+    font-size: 18px;
+  }
+}
+
+
+.dashboard-card .dashboard-btn {
+  display: inline-block;
+  background: #d66f91;
+  color: white;
+  text-decoration: none;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard-card .dashboard-btn:hover {
+  background: #bd577a;
+}

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Reviews | Tulasi Makeup Artist</title>
+  <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+
+  <header class="reviews-header">
+    <h1>Tulasi Makeup Artist</h1>
+    <a href="dashboard.html">Back to Dashboard</a>
+  </header>
+
+  <main class="reviews-container">
+    <h2>Manage Customer Reviews</h2>
+    <p>Add and manage customer feedback here.</p>
+
+    <form id="reviewForm">
+
+      <label for="customerName">Customer Name</label>
+      <input
+        type="text"
+        id="customerName"
+        placeholder="Enter customer name"
+        required
+      >
+
+      <label for="reviewText">Customer Review</label>
+      <textarea
+        id="reviewText"
+        placeholder="Enter customer review"
+        required
+      ></textarea>
+
+      <label for="reviewRating">Rating</label>
+      <select id="reviewRating" required>
+        <option value="">Select rating</option>
+        <option value="5">★★★★★ - 5 Stars</option>
+        <option value="4">★★★★ - 4 Stars</option>
+        <option value="3">★★★ - 3 Stars</option>
+        <option value="2">★★ - 2 Stars</option>
+        <option value="1">★ - 1 Star</option>
+      </select>
+
+      <button type="submit">Add Review</button>
+
+    </form>
+
+    <p id="reviewMessage"></p>
+
+    <h3>Existing Reviews</h3>
+    <div id="reviewList"></div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+  <script src="reviews.js"></script>
+
+</body>
+</html>

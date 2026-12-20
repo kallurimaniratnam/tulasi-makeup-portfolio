@@ -1,0 +1,140 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff8f5;
+  color: #333;
+  font-family: Arial, sans-serif;
+}
+
+.reviews-header {
+  background: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.reviews-header h1 {
+  color: #c85f83;
+  font-size: 22px;
+}
+
+.reviews-header a {
+  color: #c85f83;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.reviews-container {
+  max-width: 750px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.reviews-container h2 {
+  color: #c85f83;
+  margin-top: 0;
+}
+
+#reviewForm label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+#reviewForm input,
+#reviewForm textarea,
+#reviewForm select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e8cbd5;
+  border-radius: 8px;
+  font: inherit;
+}
+
+#reviewForm textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#reviewForm button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #c85f83;
+  color: white;
+  cursor: pointer;
+}
+
+#reviewForm button:hover {
+  background: #a94468;
+}
+
+.review-item {
+  padding: 18px;
+  margin-bottom: 15px;
+  border: 1px solid #f0dce3;
+  border-radius: 10px;
+}
+
+.review-item h4 {
+  margin: 0 0 8px;
+  color: #c85f83;
+}
+
+.review-stars {
+  color: #e5a33d;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .reviews-header {
+    padding: 15px;
+  }
+
+  .reviews-container {
+    margin: 20px;
+    padding: 20px;
+  }
+}
+
+.review-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.review-edit-btn,
+.review-delete-btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  cursor: pointer;
+}
+
+.review-edit-btn {
+  background: #d98aa5;
+}
+
+.review-edit-btn:hover {
+  background: #bd6685;
+}
+
+.review-delete-btn {
+  background: #c85f83;
+}
+
+.review-delete-btn:hover {
+  background: #a94468;
+}

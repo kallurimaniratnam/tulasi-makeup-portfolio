@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Categories | Tulasi Makeup Artist</title>
+  <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+
+  <header class="category-header">
+    <h1>Tulasi Makeup Artist</h1>
+    <a href="dashboard.html">Back to Dashboard</a>
+  </header>
+
+  <main class="category-container">
+    <h2>Manage Categories</h2>
+    <p>Add and manage your portfolio categories here.</p>
+
+    <form id="categoryForm">
+      <input
+        type="text"
+        id="categoryName"
+        placeholder="Enter category name"
+        required
+      >
+      <button type="submit">Add Category</button>
+    </form>
+
+    <p id="categoryMessage"></p>
+
+    <h3>Existing Categories</h3>
+    <div id="categoryList"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+  <script src="categories.js"></script>
+
+</body>
+</html>

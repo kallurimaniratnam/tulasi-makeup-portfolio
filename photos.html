@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Photos | Tulasi Makeup Artist</title>
+  <link rel="stylesheet" href="photos.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h2>Tulasi Makeup Artist</h2>
+    <button onclick="window.location.href='dashboard.html'">
+      Back to Dashboard
+    </button>
+  </header>
+
+  <main class="container">
+
+    <h1>Manage Portfolio Photos ♡</h1>
+    <p class="subtitle">Upload and manage your makeup artist portfolio.</p>
+
+    <section class="upload-card">
+
+      <h2>Upload New Photo</h2>
+
+      <form id="photoForm">
+
+        <label for="photoFile">Choose Photo</label>
+        <input type="file" id="photoFile" accept="image/*" required>
+
+        <label for="photoTitle">Photo Title</label>
+        <input type="text" id="photoTitle" placeholder="Example: Bridal Makeup" required>
+
+        <label for="photoDescription">Description</label>
+        <textarea id="photoDescription" placeholder="Enter photo description"></textarea>
+
+        <label for="photoCategory">Select Category</label>
+        <select id="photoCategory" required>
+          <option value="">Select a category</option>
+        </select>
+
+        <button type="submit">Upload Photo</button>
+
+        <p id="uploadMessage"></p>
+
+      </form>
+
+    </section>
+
+
+<section class="edit-card" id="editCard" hidden>
+  <h2>Edit Portfolio Photo</h2>
+
+  <form id="editPhotoForm">
+
+    <label for="editPhotoTitle">Photo Title</label>
+    <input type="text" id="editPhotoTitle" required>
+
+    <label for="editPhotoDescription">Description</label>
+    <textarea id="editPhotoDescription"></textarea>
+
+    <label for="editPhotoCategory">Select Category</label>
+    <select id="editPhotoCategory" required>
+      <option value="">Select a category</option>
+    </select>
+
+    <label for="replacePhotoFile">Replace Image (Optional)</label>
+    <input type="file" id="replacePhotoFile" accept="image/*">
+
+    <button type="submit">Save Changes</button>
+    <button type="button" id="cancelEditBtn">Cancel</button>
+
+    <p id="editMessage"></p>
+
+  </form>
+</section>
+
+
+    <section class="gallery-section">
+      <h2>Uploaded Photos</h2>
+
+      <div id="photoGallery" class="photo-gallery">
+        <p>Loading photos...</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+  <script src="photos.js"></script>
+
+</body>
+</html>
