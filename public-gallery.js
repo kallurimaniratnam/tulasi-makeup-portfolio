@@ -43,17 +43,6 @@ if (featuredError) {
   return;
 }
 
-  const { data: featuredRows, error: featuredError } = await publicSupabase
-  .from("featured_photos")
-  .select("photo_id, display_order")
-  .order("display_order", { ascending: true });
-
-if (featuredError) {
-  console.error(featuredError);
-  gallery.textContent = "Could not load featured photos.";
-  return;
-}
-
 let photos = [];
 
 if (featuredRows && featuredRows.length > 0) {
