@@ -184,8 +184,11 @@ photoForm.addEventListener("submit", async function (event) {
   await loadPhotos();
 });
 
+
 async function deletePhoto(photo) {
-  const confirmed = confirm("Are you sure you want to delete this photo?");
+  const confirmed = confirm(
+    "Are you sure you want to delete this photo? This cannot be undone."
+  );
 
   if (!confirmed) return;
 
@@ -194,7 +197,7 @@ async function deletePhoto(photo) {
   const markerIndex = imageUrl.indexOf(marker);
 
   if (markerIndex === -1) {
-    alert("Could not identify the stored photo file.");
+    alert("Could not identify the stored photo file. Nothing was deleted.");
     return;
   }
 
@@ -202,26 +205,33 @@ async function deletePhoto(photo) {
     imageUrl.substring(markerIndex + marker.length)
   );
 
-  const { error: storageError } = await supabaseClient.storage
-    .from(BUCKET_NAME)
-    .remove([filePath]);
-
-  if (storageError) {
-    alert("Could not delete image file: " + storageError.message);
-    return;
-  }
-
+  // First, delete the database record.
   const { error: databaseError } = await supabaseClient
     .from("portfolio_images")
     .delete()
     .eq("id", photo.id);
 
   if (databaseError) {
-    alert("Image file deleted, but database record could not be deleted: " + databaseError.message);
+    alert("Could not delete photo: " + databaseError.message);
+    return;
+  }
+
+  // Then, remove the image from Storage.
+  const { error: storageError } = await supabaseClient.storage
+    .from(BUCKET_NAME)
+    .remove([filePath]);
+
+  if (storageError) {
+    alert(
+      "Photo record deleted successfully, but its Storage file could not be deleted. Please check Supabase Storage. " +
+      storageError.message
+    );
+    await loadPhotos();
     return;
   }
 
   alert("Photo deleted successfully!");
+
   await loadPhotos();
 }
 
