@@ -16,17 +16,32 @@ async function loadPublicGallery() {
   filters.innerHTML = '<button class="filter active" data-filter="all">All Looks</button>';
   gallery.innerHTML = "<p>Loading photos...</p>";
 
-  const { data: categories, error: categoryError } =
-    await publicSupabase
-      .from("categories")
-      .select("*")
-      .order("id");
+  const [
+  { data: categories, error: categoryError },
+  { data: featuredRows, error: featuredError }
+] = await Promise.all([
+  publicSupabase
+    .from("categories")
+    .select("*")
+    .order("id"),
 
-  if (categoryError) {
-    gallery.textContent = "Could not load categories.";
-    console.error(categoryError);
-    return;
-  }
+  publicSupabase
+    .from("featured_photos")
+    .select("photo_id, display_order")
+    .order("display_order", { ascending: true })
+]);
+
+if (categoryError) {
+  gallery.textContent = "Could not load categories.";
+  console.error(categoryError);
+  return;
+}
+
+if (featuredError) {
+  console.error(featuredError);
+  gallery.textContent = "Could not load featured photos.";
+  return;
+}
 
   const { data: featuredRows, error: featuredError } = await publicSupabase
   .from("featured_photos")
@@ -77,12 +92,6 @@ if (featuredRows && featuredRows.length > 0) {
 
   photos = allPhotos || [];
 }
-
-  if (photoError) {
-    gallery.textContent = "Could not load photos.";
-    console.error(photoError);
-    return;
-  }
 
   categories.forEach(category => {
     const button = document.createElement("button");
