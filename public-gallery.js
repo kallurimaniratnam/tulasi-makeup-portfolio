@@ -68,20 +68,8 @@ if (featuredRows && featuredRows.length > 0) {
     .filter(Boolean);
 
 } else {
-  const { data: allPhotos, error: allPhotosError } = await publicSupabase
-    .from("portfolio_images")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (allPhotosError) {
-    console.error(allPhotosError);
-    gallery.textContent = "Could not load photos.";
-    return;
-  }
-
-  photos = allPhotos || [];
+  photos = [];
 }
-
   categories.forEach(category => {
     const button = document.createElement("button");
     button.className = "filter";
