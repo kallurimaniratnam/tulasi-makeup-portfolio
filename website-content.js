@@ -210,3 +210,116 @@ saveFeaturedBtn.addEventListener("click", async function () {
 
 // Load featured photos when the page opens.
 loadFeaturedPhotos();
+
+// HOMEPAGE MAIN PHOTO
+
+const heroPhotoList = document.getElementById("heroPhotoList");
+const saveHeroPhotoBtn = document.getElementById("saveHeroPhotoBtn");
+const heroPhotoMessage = document.getElementById("heroPhotoMessage");
+
+async function loadHeroPhotos() {
+  heroPhotoList.textContent = "Loading photos...";
+
+  const { data: photos, error } = await supabaseClient
+    .from("portfolio_images")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    heroPhotoList.textContent = "Could not load photos: " + error.message;
+    return;
+  }
+
+  const { data: content, error: contentError } = await supabaseClient
+    .from("website_content")
+    .select("hero_photo_id")
+    .eq("id", 1)
+    .single();
+
+  if (contentError) {
+    heroPhotoList.textContent = "Could not load selected photo: " + contentError.message;
+    return;
+  }
+
+  heroPhotoList.innerHTML = "";
+
+  if (!photos || photos.length === 0) {
+    heroPhotoList.textContent = "Upload some portfolio photos first.";
+    return;
+  }
+
+  photos.forEach(photo => {
+    const label = document.createElement("label");
+    label.style.display = "flex";
+    label.style.alignItems = "center";
+    label.style.gap = "12px";
+    label.style.margin = "12px 0";
+    label.style.padding = "10px";
+    label.style.border = "1px solid #f0d5df";
+    label.style.borderRadius = "10px";
+    label.style.cursor = "pointer";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "heroPhoto";
+    radio.className = "hero-photo-radio";
+    radio.value = photo.id;
+    radio.checked = String(photo.id) === String(content.hero_photo_id);
+
+    const image = document.createElement("img");
+    image.src = photo.image_url;
+    image.alt = photo.title || "Portfolio photo";
+    image.style.width = "85px";
+    image.style.height = "85px";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "8px";
+
+    const title = document.createElement("span");
+    title.textContent = photo.title || "Untitled photo";
+
+    label.appendChild(radio);
+    label.appendChild(image);
+    label.appendChild(title);
+
+    heroPhotoList.appendChild(label);
+  });
+}
+
+
+// SAVE HOMEPAGE MAIN PHOTO
+
+saveHeroPhotoBtn.addEventListener("click", async function () {
+  const selected = heroPhotoList.querySelector(
+    'input[name="heroPhoto"]:checked'
+  );
+
+  if (!selected) {
+    heroPhotoMessage.textContent = "Please select a photo first.";
+    heroPhotoMessage.style.color = "red";
+    return;
+  }
+
+  heroPhotoMessage.textContent = "Saving...";
+  heroPhotoMessage.style.color = "#c85f83";
+  saveHeroPhotoBtn.disabled = true;
+
+  const { error } = await supabaseClient
+    .from("website_content")
+    .update({
+      hero_photo_id: Number(selected.value),
+      updated_at: new Date().toISOString()
+    })
+    .eq("id", 1);
+
+  if (error) {
+    heroPhotoMessage.textContent = "Save failed: " + error.message;
+    heroPhotoMessage.style.color = "red";
+  } else {
+    heroPhotoMessage.textContent = "Homepage photo saved successfully! ♡";
+    heroPhotoMessage.style.color = "green";
+  }
+
+  saveHeroPhotoBtn.disabled = false;
+});
+
+loadHeroPhotos();

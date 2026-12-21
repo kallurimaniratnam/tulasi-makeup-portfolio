@@ -50,6 +50,7 @@ async function loadPublicContent() {
   }
 
   // Update locations
+await loadHeroMainPhoto(data.hero_photo_id);
   const locations = data.locations || "";
 
   const heroLocations = document.getElementById("artistLocations");
@@ -60,6 +61,28 @@ async function loadPublicContent() {
   const contactLocations = document.getElementById("contactLocations");
   if (contactLocations) {
     contactLocations.textContent = locations;
+  }
+}
+
+async function loadHeroMainPhoto(heroPhotoId) {
+  if (!heroPhotoId) return;
+
+  const { data: photo, error } = await contentSupabase
+    .from("portfolio_images")
+    .select("image_url, title")
+    .eq("id", heroPhotoId)
+    .single();
+
+  if (error) {
+    console.error("Could not load homepage photo:", error);
+    return;
+  }
+
+  const heroImage = document.getElementById("heroMainPhoto");
+
+  if (heroImage && photo) {
+    heroImage.src = photo.image_url;
+    heroImage.alt = photo.title || "Bridal makeup by Tulasi Makeup Artist";
   }
 }
 
