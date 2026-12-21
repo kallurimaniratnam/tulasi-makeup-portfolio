@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tulasi | Website Content</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h2>Tulasi Makeup Artist</h2>
+    <div>
+  <button onclick="window.location.href='dashboard.html'">
+    Back to Dashboard
+  </button>
+
+  <button id="logoutBtn">
+    Logout
+  </button>
+</div>
+  </header>
+
+  <main class="dashboard-container">
+
+    <section class="welcome">
+      <h1>Website Content ♡</h1>
+      <p>Manage your introduction and featured photos.</p>
+    </section>
+
+    <section class="dashboard-card">
+  <h3>✏️ Edit Introduction</h3>
+  <p>Update your artist profile and introduction.</p>
+
+  <form id="contentForm">
+
+    <label for="artistName">Artist Name</label>
+    <input type="text" id="artistName" required>
+
+    <label for="introduction">Introduction</label>
+    <textarea id="introduction" rows="5" required></textarea>
+
+    <label for="experience">Experience</label>
+    <input type="text" id="experience" placeholder="4+ Years Experience">
+
+    <label for="locations">Service Locations</label>
+    <input type="text" id="locations"
+      placeholder="Visakhapatnam, Vizianagaram, Hyderabad">
+
+    <button type="submit">Save Introduction</button>
+
+    <p id="contentMessage"></p>
+
+  </form>
+</section>
+
+    <section class="dashboard-card">
+  <h3>📸 Manage Featured Photos</h3>
+  <p>Select the photos you want to display on your homepage.</p>
+
+  <div id="featuredPhotoList">
+    <p>Loading photos...</p>
+  </div>
+
+  <button type="button" id="saveFeaturedBtn">
+    Save Featured Photos
+  </button>
+
+  <p id="featuredMessage"></p>
+</section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+  <script src="website-content.js"></script>
+
+</body>
+</html>

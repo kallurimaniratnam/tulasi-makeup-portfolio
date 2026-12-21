@@ -28,11 +28,55 @@ async function loadPublicGallery() {
     return;
   }
 
-  const { data: photos, error: photoError } =
-    await publicSupabase
-      .from("portfolio_images")
-      .select("*")
-      .order("created_at", { ascending: false });
+  const { data: featuredRows, error: featuredError } = await publicSupabase
+  .from("featured_photos")
+  .select("photo_id, display_order")
+  .order("display_order", { ascending: true });
+
+if (featuredError) {
+  console.error(featuredError);
+  gallery.textContent = "Could not load featured photos.";
+  return;
+}
+
+let photos = [];
+
+if (featuredRows && featuredRows.length > 0) {
+  const photoIds = featuredRows.map(item => item.photo_id);
+
+  const { data: selectedPhotos, error: selectedError } = await publicSupabase
+    .from("portfolio_images")
+    .select("*")
+    .in("id", photoIds);
+
+  if (selectedError) {
+    console.error(selectedError);
+    gallery.textContent = "Could not load photos.";
+    return;
+  }
+
+  const photosById = new Map(
+    (selectedPhotos || []).map(photo => [String(photo.id), photo])
+  );
+
+  photos = featuredRows
+    .map(item => photosById.get(String(item.photo_id)))
+    .filter(Boolean);
+
+} else {
+  const { data: allPhotos, error: allPhotosError } = await publicSupabase
+    .from("portfolio_images")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (allPhotosError) {
+    console.error(allPhotosError);
+    gallery.textContent = "Could not load photos.";
+    return;
+  }
+
+  photos = allPhotos || [];
+}
 
   if (photoError) {
     gallery.textContent = "Could not load photos.";
